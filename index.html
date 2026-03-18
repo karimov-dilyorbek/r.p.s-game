@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors Arena</title>
+    <meta name="description" content="Responsive Rock Paper Scissors game with easy and advanced modes." />
+    <meta name="theme-color" content="#10162f" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-left" aria-hidden="true"></div>
+    <div class="glow glow-right" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="top">
+        <div class="hero-card">
+          <div>
+            <p class="small-text">Frontend mini game</p>
+            <h1>Rock Paper Scissors Arena</h1>
+          </div>
+
+          <div class="score-box" aria-live="polite">
+            <span class="score-label">Score</span>
+            <strong id="scoreValue">0</strong>
+
+            <div class="stats-list">
+              <span><b>Wins</b><strong id="winsValue">0</strong></span>
+              <span><b>Losses</b><strong id="lossesValue">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools">
+          <div class="mode-switch" role="group" aria-label="Game mode">
+            <button class="mode-btn active" data-mode="easy" type="button">Easy</button>
+            <button class="mode-btn" data-mode="advanced" type="button">Advanced</button>
+          </div>
+
+          <div class="tool-buttons">
+            <button id="resetScoreBtn" class="outline-btn" type="button">Reset score</button>
+            <button id="rulesBtn" class="outline-btn" type="button">Rules</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="game-card">
+        <div class="game-head">
+          <div>
+            <p class="small-text">Choose your move</p>
+            <h2 id="modeTitle">Easy mode</h2>
+          </div>
+          <p id="modeHint" class="mode-text">Classic Rock, Paper, Scissors.</p>
+        </div>
+
+        <section id="chooseView" class="choose-view">
+          <div id="easyBoard" class="board board-easy"></div>
+          <div id="advancedBoard" class="board board-advanced hidden"></div>
+        </section>
+
+        <section id="battleView" class="battle-view hidden" aria-live="polite">
+          <article class="pick-box">
+            <p class="pick-title">You picked</p>
+            <div id="playerSlot" class="pick-slot"></div>
+          </article>
+
+          <article id="resultBox" class="result-box">
+            <p class="small-text">Round result</p>
+            <h3 id="resultText">You win</h3>
+            <p id="resultReason" class="result-text">Paper covers Rock</p>
+            <button id="playAgainBtn" class="main-btn" type="button">Play again</button>
+          </article>
+
+          <article class="pick-box">
+            <p class="pick-title">House picked</p>
+            <div id="houseSlot" class="pick-slot">
+              <div class="loader" aria-label="House is choosing">
+                <span class="loader-spin"></span>
+                <span class="loader-core"></span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="rulesModal" class="rules-modal">
+      <div class="rules-box">
+        <div class="rules-top">
+          <div>
+            <p class="small-text">How to play</p>
+            <h2>Game rules</h2>
+          </div>
+
+          <button id="closeRulesBtn" class="icon-btn" type="button" aria-label="Close rules">✕</button>
+        </div>
+
+        <div class="rules-tabs" role="tablist" aria-label="Rules mode">
+          <button class="rules-tab active" type="button" data-rule="easy">Easy</button>
+          <button class="rules-tab" type="button" data-rule="advanced">Advanced</button>
+        </div>
+
+        <div id="rulesContent" class="rules-content"></div>
+      </div>
+    </dialog>
+
+    <template id="moveTemplate">
+      <button class="move-btn" type="button">
+        <span class="move-ring"></span>
+        <span class="move-face">
+          <span class="move-emoji"></span>
+          <span class="move-name"></span>
+          <span class="move-tag"></span>
+        </span>
+      </button>
+    </template>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
